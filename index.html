@@ -1,135 +1,17 @@
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-<meta charset="UTF-8">
-<title>Verslikking - Oefentool</title>
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f6f8;
-        text-align: center;
-        padding: 30px;
-    }
-    h1 {
-        color: #2c3e50;
-    }
-    #instructions {
-        margin-bottom: 20px;
-        font-size: 18px;
-    }
-    .container {
-        width: 400px;
-        margin: auto;
-    }
-    .item {
-        background-color: #6f8fa6;
-        color: white;
-        padding: 15px;
-        margin: 10px 0;
-        border-radius: 8px;
-        cursor: grab;
-    }
-    .item.dragging {
-        opacity: 0.5;
-    }
-    button {
-        margin-top: 20px;
-        padding: 10px 20px;
-        font-size: 16px;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-        background-color: #2c3e50;
-        color: white;
-    }
-    #result {
-        margin-top: 20px;
-        font-weight: bold;
-        font-size: 18px;
-    }
-</style>
-</head>
-<body>
-
-<h1>Verslikking - Wat doe je?</h1>
-<div id="instructions">
-Situatie: <strong>Meneer De Haes verslikt zich en kan niet meer slikken.</strong><br>
-Zet de stappen in de juiste volgorde.
-</div>
-
-<div class="container" id="list">
-    <div class="item" draggable="true">Geef 5 rugslagen</div>
-    <div class="item" draggable="true">Bel 112 indien nodig</div>
-    <div class="item" draggable="true">Pas buikstoten (Heimlichgreep) toe indien nodig</div>
-    <div class="item" draggable="true">Laat hem proberen te hoesten</div>
-    <div class="item" draggable="true">Controleer ademhaling</div>
-</div>
-
-<button onclick="checkOrder()">Controleer</button>
-
-<div id="result"></div>
-
-<script>
-const list = document.getElementById('list');
-let draggedItem = null;
-
-list.addEventListener('dragstart', function(e) {
-    draggedItem = e.target;
-    e.target.classList.add('dragging');
-});
-
-list.addEventListener('dragend', function(e) {
-    e.target.classList.remove('dragging');
-});
-
-list.addEventListener('dragover', function(e) {
-    e.preventDefault();
-    const afterElement = getDragAfterElement(list, e.clientY);
-    if (afterElement == null) {
-        list.appendChild(draggedItem);
-    } else {
-        list.insertBefore(draggedItem, afterElement);
-    }
-});
-
-function getDragAfterElement(container, y) {
-    const draggableElements = [...container.querySelectorAll('.item:not(.dragging)')];
-
-    return draggableElements.reduce((closest, child) => {
-        const box = child.getBoundingClientRect();
-        const offset = y - box.top - box.height / 2;
-        if (offset < 0 && offset > closest.offset) {
-            return { offset: offset, element: child };
-        } else {
-            return closest;
-        }
-    }, { offset: Number.NEGATIVE_INFINITY }).element;
-}
-
-function checkOrder() {
-    const correctOrder = [
-        "Controleer ademhaling",
-        "Laat hem proberen te hoesten",
-        "Geef 5 rugslagen",
-        "Pas buikstoten (Heimlichgreep) toe indien nodig",
-        "Bel 112 indien nodig"
-    ];
-
-    const items = document.querySelectorAll('.item');
-    let userOrder = [];
-    items.forEach(item => userOrder.push(item.textContent));
-
-    const result = document.getElementById('result');
-
-    if (JSON.stringify(userOrder) === JSON.stringify(correctOrder)) {
-        result.style.color = 'green';
-        result.textContent = '✅ Juist! Goed gedaan.';
-    } else {
-        result.style.color = 'red';
-        result.textContent = '❌ Fout. Probeer opnieuw.';
-    }
-}
-</script>
-
-</body>
-</html>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verslikking · Wat doe je?</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f8f7;color:#183b38;font:18px/1.6 Lato,Arial,sans-serif}header{background:#007f79;color:white;border-left:12px solid #ee2365;padding:24px max(20px,calc((100vw - 920px)/2))}header p{margin:0;font-size:.85rem}h1{font-size:clamp(1.5rem,4vw,2rem);line-height:1.25;margin:8px 0}main{max-width:960px;margin:auto;padding:24px 20px}nav{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}nav a,summary{background:#007f79;color:white;padding:10px 18px;border-radius:8px;text-decoration:none;cursor:pointer}section{background:white;border:1px solid #b7ceca;border-radius:12px;padding:24px;margin:24px 0;scroll-margin-top:12px}h2{font-size:1.4rem;margin:0}subheading,.meta{color:#526b68}.meta{margin:0 0 18px}fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:bold;margin-bottom:12px}label{display:flex;align-items:flex-start;gap:12px;padding:12px;border-bottom:1px solid #e1e9e7;cursor:pointer}input{width:22px;height:22px;flex-shrink:0;margin-top:4px;accent-color:#007f79}label:has(input:checked){background:#e8f3f0}.letter{font-weight:bold}summary{display:list-item;font-weight:bold}details{margin:18px 0}details[open] summary{border-radius:8px 8px 0 0}.answer{padding:16px;background:#edf5f3;border:1px solid #b7ceca;border-radius:0 0 8px 8px}.answer p{margin-top:0}.answer li{margin:10px 0}.note{font-size:.9rem;color:#526b68}button{font:inherit;background:white;border:1px solid #759c96;border-radius:8px;padding:8px 16px;cursor:pointer}a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #ef2365;outline-offset:3px}footer{font-size:.85rem;color:#526b68;margin-top:20px}@media(max-width:500px){main{padding:16px 12px}section{padding:18px 14px}label{padding:12px 4px}}select{font:inherit;padding:8px;border:1px solid #759c96;border-radius:6px;background:white;color:#183b38}label{align-items:center}label span{flex:1}#steps{list-style:none;padding:0;counter-reset:step}.step{counter-increment:step;display:flex;align-items:center;gap:12px;background:#edf5f3;border:2px solid #b7ceca;border-radius:10px;padding:14px;margin:12px 0;cursor:grab}.step:before{content:counter(step);font-weight:bold;color:#007f79}.steptext{flex:1}.grip{color:#526b68}.moves{display:flex;gap:6px}.moves button{padding:6px 12px;min-height:44px}.dragging{opacity:.45}.actions{display:flex;gap:10px;flex-wrap:wrap}#check{background:#007f79;color:white;border-color:#007f79}#feedback{font-weight:bold}#solution{padding:18px;background:#edf5f3;border-radius:10px;margin-top:18px}[hidden]{display:none!important}@media(max-width:500px){.step{gap:8px;padding:10px}.moves{flex-direction:column}.grip{display:none}}</style></head><body><header><p>CVO HIK · ZORGKUNDIGE · VOEDING EN VOCHT</p><h1>Verslikking · Wat doe je?</h1><p>Oefen de volgorde van handelen bij een volwassene</p></header><main><p>Sleep de stappen in de juiste volgorde. Klik daarna op <strong>Controleer</strong>. Je kunt ook de pijltjes gebruiken.</p><p class="note">Je antwoorden worden niet ingediend of automatisch bewaard.</p><section><h2>Situatie · Meneer De Haes</h2><p>Meneer De Haes verslikt zich tijdens het eten. Hij kan niet spreken of krachtig hoesten. Hij is nog bij bewustzijn.</p><p class="note">Zet bovenaan wat je eerst doet.</p><ol id="steps" aria-label="Stappen in jouw volgorde"><li class="step" draggable="true" data-key="rug"><span class="grip" aria-hidden="true">⠿</span><span class="steptext">Geef tot 5 rugslagen.</span><span class="moves"><button type="button" data-move="-1" aria-label="Verplaats omhoog: Geef tot 5 rugslagen.">↑</button><button type="button" data-move="1" aria-label="Verplaats omlaag: Geef tot 5 rugslagen.">↓</button></span></li><li class="step" draggable="true" data-key="herhaal"><span class="grip" aria-hidden="true">⠿</span><span class="steptext">Wissel rugslagen en buikstoten af als het niet helpt.</span><span class="moves"><button type="button" data-move="-1" aria-label="Verplaats omhoog: Wissel rugslagen en buikstoten af als het niet helpt.">↑</button><button type="button" data-move="1" aria-label="Verplaats omlaag: Wissel rugslagen en buikstoten af als het niet helpt.">↓</button></span></li><li class="step" draggable="true" data-key="stop"><span class="grip" aria-hidden="true">⠿</span><span class="steptext">Stop met eten en drinken geven.</span><span class="moves"><button type="button" data-move="-1" aria-label="Verplaats omhoog: Stop met eten en drinken geven.">↑</button><button type="button" data-move="1" aria-label="Verplaats omlaag: Stop met eten en drinken geven.">↓</button></span></li><li class="step" draggable="true" data-key="buik"><span class="grip" aria-hidden="true">⠿</span><span class="steptext">Helpen de rugslagen niet? Geef tot 5 buikstoten.</span><span class="moves"><button type="button" data-move="-1" aria-label="Verplaats omhoog: Helpen de rugslagen niet? Geef tot 5 buikstoten.">↑</button><button type="button" data-move="1" aria-label="Verplaats omlaag: Helpen de rugslagen niet? Geef tot 5 buikstoten.">↓</button></span></li><li class="step" draggable="true" data-key="hulp"><span class="grip" aria-hidden="true">⠿</span><span class="steptext">Roep hulp. Laat iemand 112 bellen.</span><span class="moves"><button type="button" data-move="-1" aria-label="Verplaats omhoog: Roep hulp. Laat iemand 112 bellen.">↑</button><button type="button" data-move="1" aria-label="Verplaats omlaag: Roep hulp. Laat iemand 112 bellen.">↓</button></span></li></ol><div class="actions"><button type="button" id="check">Controleer</button><button type="button" id="reset">Opnieuw</button><button type="button" id="show">Bekijk de oplossing</button></div><p id="feedback" role="status" aria-live="polite"></p><div id="solution" hidden><h3>De juiste volgorde</h3><ol><li>Stop met eten en drinken geven.</li><li>Roep hulp. Laat iemand 112 bellen.</li><li>Geef tot 5 rugslagen.</li><li>Helpen de rugslagen niet? Geef tot 5 buikstoten.</li><li>Wissel rugslagen en buikstoten af als het niet helpt.</li></ol><details><summary>Meer uitleg</summary><div class="answer"><h3>Waarom deze volgorde?</h3><p><strong>Kan iemand krachtig hoesten?</strong> Moedig het hoesten aan en blijf controleren. Geef dan geen rugslagen of buikstoten.</p><p><strong>Kan iemand niet spreken of krachtig hoesten?</strong> Dat wijst op een ernstige luchtwegverstopping. Roep onmiddellijk hulp. Laat iemand 112 bellen terwijl je helpt. Ben je alleen met een telefoon, gebruik dan de luidspreker en begin met helpen.</p><p>Buig meneer voorover en ondersteun zijn borstkas. Geef tot vijf slagen tussen de schouderbladen. Controleer na elke slag of de verstopping weg is. Helpen de rugslagen niet, geef dan tot vijf buikstoten. Controleer ook na elke stoot. Stop zodra de verstopping weg is.</p><p>Blijft de verstopping bestaan en is meneer nog bij bewustzijn? Wissel tot vijf rugslagen en tot vijf buikstoten af. Hulp inschakelen en eerste hulp geven gebeuren zo veel mogelijk tegelijk.</p><p><strong>Wordt hij bewusteloos?</strong> Help hem veilig naar de grond. Zorg dat 112 gebeld is en start reanimatie. Laat een AED halen en volg de instructies.</p><p>Verwijder alleen een duidelijk zichtbaar voorwerp uit de mond. Ga niet blind met je vingers in de mond.</p><p>Na buikstoten moet de zorgvrager medisch onderzocht worden, ook als het beter gaat.</p></div></details></div></section><footer><p>Zelfstudie · Oefen fysieke handelingen alleen in de praktijkles volgens de instructies van de leerkracht.</p><p>Bron: <a href="https://www.resus.org.uk/sites/default/files/2025-10/Adult%20choking%20algorithm%202025%20.pdf" target="_blank" rel="noopener">Resuscitation Council UK · Adult choking algorithm 2025</a>.</p></footer></main><script>
+(()=>{
+const list=document.getElementById('steps'), feedback=document.getElementById('feedback'), solution=document.getElementById('solution');
+const correct=['stop','hulp','rug','buik','herhaal'];
+const initial=['rug','herhaal','stop','buik','hulp'];
+let dragged=null;
+function clear(){feedback.textContent='';solution.hidden=true;}
+list.addEventListener('click',e=>{const btn=e.target.closest('[data-move]');if(!btn)return;const row=btn.closest('.step');const delta=Number(btn.dataset.move);if(delta<0&&row.previousElementSibling)list.insertBefore(row,row.previousElementSibling);if(delta>0&&row.nextElementSibling)list.insertBefore(row.nextElementSibling,row);clear();btn.focus();});
+list.addEventListener('dragstart',e=>{dragged=e.target.closest('.step');if(!dragged)return;e.dataTransfer.setData('text/plain',dragged.dataset.key);e.dataTransfer.effectAllowed='move';dragged.classList.add('dragging');clear();});
+list.addEventListener('dragover',e=>{if(!dragged)return;e.preventDefault();const target=e.target.closest('.step');if(target&&target!==dragged){const box=target.getBoundingClientRect();list.insertBefore(dragged,e.clientY<box.top+box.height/2?target:target.nextSibling);}});
+list.addEventListener('drop',e=>{e.preventDefault();});
+list.addEventListener('dragend',()=>{if(dragged)dragged.classList.remove('dragging');dragged=null;});
+document.getElementById('check').addEventListener('click',()=>{const order=Array.from(list.children).map(x=>x.dataset.key);const ok=order.every((x,i)=>x===correct[i]);feedback.textContent=ok?'Goed gedaan! De volgorde is juist.':'De volgorde is nog niet juist. Probeer opnieuw.';feedback.style.color=ok?'#006a48':'#a22046';solution.hidden=!ok;});
+document.getElementById('show').addEventListener('click',()=>{solution.hidden=!solution.hidden;});
+document.getElementById('reset').addEventListener('click',()=>{initial.forEach(key=>list.appendChild(list.querySelector('[data-key="'+key+'"]')));clear();});
+})();
+</script></body></html>
